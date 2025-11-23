@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Niimi Nana</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* --- 1. ベーススタイル --- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    background-color: #121212;
+    color: #f0f0f0;
+    font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
+    line-height: 1.8;
+    letter-spacing: 0.05em;
+}
+a { text-decoration: none; color: inherit; transition: opacity 0.3s; }
+a:hover { opacity: 0.7; }
+ul { list-style: none; }
+iframe { border: none; }
+
+/* --- 2. レイアウト共通設定 --- */
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+section { padding: 100px 0; }
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 50px;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: #888;
+}
+
+/* --- 3. ヘッダーエリア --- */
+header {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: radial-gradient(circle at center, #1a1a1a 0%, #000000 100%);
+    position: relative;
+    padding: 80px 20px;
+}
+.hero-name {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: 0.1em;
+    text-shadow: 0 0 10px rgba(0,0,0,0.8);
+}
+.hero-sub {
+    font-size: 1rem;
+    color: #aaa;
+    letter-spacing: 0.2em;
+    margin-bottom: 10px;
+}
+.hero-copy {
+    font-size: 1.1rem;
+    color: #ccc;
+    margin-bottom: 30px;
+}
+
+/* --- 4. ナビゲーション --- */
+nav {
+    position: sticky;
+    top: 0;
+    background: rgba(18, 18, 18, 0.9);
+    backdrop-filter: blur(10px);
+    padding: 20px 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.nav-list {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    font-weight: 500;
+}
+
+/* --- 5. Music セクション --- */
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    margin-bottom: 60px;
+}
+.video-item {
+    background: #1e1e1e;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+.video-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+.video-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background-color: #000;
+}
+.video-embed {
+    width: 100%;
+    height: 100%;
+}
+.video-info {
+    padding: 25px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+.video-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+.video-meta {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: #888;
+    border-top: 1px solid #333;
+    padding-top: 15px;
+}
+.label {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 10px;
+}
+.label-new { background: linear-gradient(45deg, #ff357a, #fff172); color: #000; }
+.label-pickup { background: linear-gradient(45deg, #7928ca, #ff0080); }
+.btn-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.btn {
+    display: inline-block;
+    padding: 12px 40px;
+    border: 1px solid #fff;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    background: transparent;
+    color: #fff;
+    transition: all 0.3s;
+}
+.btn:hover {
+    background: #fff;
+    color: #000;
+    transform: scale(1.05);
+}
+
+/* --- 6. Profile & Guideline --- */
+.text-container {
+    max-width: 700px;
+    margin: 0 auto;
+}
+.profile-text {
+    text-align: center;
+    font-size: 1rem;
+}
+.guideline-box {
+    background: #1a1a1a;
+    padding: 40px;
+    border-radius: 12px;
+    border: 1px solid #333;
+}
+.guideline-section { margin-bottom: 30px; }
+.guideline-section h3 {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #333;
+    display: flex;
+    align-items: center;
+}
+.icon-ok { color: #4caf50; margin-right: 10px; }
+.icon-ng { color: #f44336; margin-right: 10px; }
+.guideline-list li {
+    position: relative;
+    padding-left: 1.5em;
+    margin-bottom: 8px;
+    color: #ccc;
+}
+.guideline-list li::before {
+    content: "・";
+    position: absolute;
+    left: 0;
+    color: #666;
+}
+
+/* --- 7. Contact (X DM誘導) --- */
+.contact-area { text-align: center; }
+.btn-x {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #000;
+    color: #fff;
+    padding: 15px 40px;
+    border-radius: 50px;
+    font-weight: 700;
+    border: 1px solid #333;
+    font-size: 1rem;
+    margin-top: 20px;
+    transition: all 0.3s;
+}
+.btn-x:hover {
+    background-color: #333;
+    border-color: #fff;
+    transform: scale(1.05);
+}
+
+/* --- Footer --- */
+footer {
+    text-align: center;
+    padding: 60px 0;
+    border-top: 1px solid #222;
+    color: #555;
+    font-size: 0.8rem;
+}
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 30px;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+}
+
+/* --- レスポンシブ --- */
+@media (max-width: 768px) {
+    .hero-name { font-size: 2.5rem; }
+    .nav-list { gap: 20px; font-size: 0.8rem; }
+    .section-title { font-size: 2rem; margin-bottom: 30px; }
+    .guideline-box { padding: 25px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1 class="hero-name">NIIMI NANA</h1>
+    <p class="hero-sub">Vocaloid Producer / Composer</p>
+    <p class="hero-copy">切なさと疾走感を音と言葉に</p>
+</header>
+
+<nav>
+    <ul class="nav-list">
+        <li><a href="#music">Music</a></li>
+        <li><a href="#profile">Profile</a></li>
+        <li><a href="#guideline">Guideline</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<section id="music">
+    <div class="container">
+        <h2 class="section-title">Music</h2>
+        <div class="video-grid">
+            <article class="video-item">
+                <div class="video-thumb">
+                    <iframe class="video-embed" src="https://www.youtube.com/embed/uJTKHsoxo-s" title="Latest Music" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="video-info">
+                    <div><span class="label label-new">LATEST</span></div>
+                    <h3 class="video-title">最新楽曲</h3>
+                    <div class="video-meta">
+                        <span>202X.MM.DD</span>
+                        <span>#Vocaloid</span>
+                    </div>
+                </div>
+            </article>
+            <article class="video-item">
+                <div class="video-thumb">
+                    <iframe class="video-embed" src="https://www.youtube.com/embed/-7bADQJIqDk" title="Pick Up Music" allowfullscreen></iframe>
+                </div>
+                <div class="video-info">
+                    <div><span class="label label-pickup">PICK UP</span></div>
+                    <h3 class="video-title">ピックアップ楽曲</h3>
+                    <div class="video-meta">
+                        <span>202X.MM.DD</span>
+                        <span>#Rock</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+        <div class="btn-container">
+            <a href="https://www.youtube.com/@niiminana" target="_blank" class="btn">YouTube Channel</a>
+        </div>
+    </div>
+</section>
+
+<section id="profile">
+    <div class="container">
+        <h2 class="section-title">Profile</h2>
+        <div class="text-container profile-text">
+            <p><strong>ニイミナナ / Niimi Nana</strong></p>
+            <br>
+            <p>
+                ボカロP / コンポーザー。<br>
+                切なさと疾走感を併せ持つロックサウンドを中心に制作している。<br>
+                言葉にならない感情を音と言葉に。
+            </p>
+            <br>
+            <p style="color: #888; font-size: 0.9rem;">
+                使用ボーカロイド：初音ミク
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="guideline">
+    <div class="container">
+        <h2 class="section-title">Guideline</h2>
+        <div class="text-container">
+            <p style="text-align:center; margin-bottom:30px;">
+                楽曲の二次創作（歌ってみた・踊ってみた等）について
+            </p>
+            <div class="guideline-box">
+                <div class="guideline-section">
+                    <h3><span class="icon-ok">✔</span> 許可事項</h3>
+                    <ul class="guideline-list">
+                        <li>「歌ってみた」「踊ってみた」「演奏してみた」の動画投稿</li>
+                        <li>楽曲を使用したオリジナルMVやファンアートの公開</li>
+                        <li>YouTube等の収益化機能の使用</li>
+                    </ul>
+                </div>
+                <div class="guideline-section" style="margin-bottom:0;">
+                    <h3><span class="icon-ng">✖</span> 禁止事項</h3>
+                    <ul class="guideline-list">
+                        <li>楽曲や動画をそのまま転載すること</li>
+                        <li>公序良俗に反する内容での使用</li>
+                        <li>自作発言 / 作者を偽る行為</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <div class="container">
+        <h2 class="section-title">Contact</h2>
+        <div class="contact-area">
+            <p style="margin-bottom: 10px;">楽曲制作のご依頼、その他お問い合わせは</p>
+            <p style="margin-bottom: 20px;"><strong>X (Twitter) のDM</strong> にて受け付けております。</p>
+            <a href="https://twitter.com/niiminana" target="_blank" class="btn-x">
+                @niiminana へDMを送る
+            </a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="social-icons">
+            <a href="https://twitter.com/niiminana" target="_blank">X (Twitter)</a>
+            <a href="https://www.youtube.com/@niiminana" target="_blank">YouTube</a>
+            <a href="https://www.tiktok.com/@user723niiminana?_r=1&_t=ZS-91d4EyDS04V" target="_blank">TikTok</a>
+        </div>
+        <p>&copy; 2025 Niimi Nana. All Rights Reserved.</p>
+    </div>
+</footer>
+
+</body>
+</html>
